@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Document & Scheduling System</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #212529;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 6%;
+      background-color: #ffffff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 80px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: #075da8;
+      white-space: nowrap;
+    }
+
+    .keme {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      margin: 0 auto;
+      font-size: 1.5rem;
+    }
+
+    .keme a {
+      text-decoration: none;
+      color: #0066b3;
+      font-weight: bold;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s ease;
+    }
+
+    .keme a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      background-color: #ffc107;
+      transition: width 0.3s ease;
+    }
+
+    .keme a:hover::after {
+      width: 100%;
+    }
+
+    .keme a:hover {
+      color: #003f75;
+    }
+
+    .user-menu a {
+      text-decoration: none;
+    }
+
+    .user-icon {
+      font-size: 15px;
+      font-weight: bold;
+      padding: 11px 24px;
+      background: #ffc107;
+      color: #075da8;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .user-icon:hover {
+      background: #075da8;
+      color: #ffffff;
+    }
+    .hero-section {
+      margin-top: 80px;
+      min-height: 350px;
+      padding: 75px 6% 105px;
+      color: white;
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(54, 174, 255, 0.35), transparent 40%),
+        linear-gradient(120deg, #07549b, #087cc5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      right: -100px;
+      top: -200px;
+      border: 2px solid rgba(255, 255, 255, 0.09);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 20px rgba(255,255,255,0.025),
+        0 0 0 40px rgba(255,255,255,0.025),
+        0 0 0 60px rgba(255,255,255,0.025);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-section h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero-section p {
+      font-size: 25px;
+      line-height: 1.7;
+      max-width: 1500px;
+      margin-bottom: 0;
+    }
+.certificate-section {
+    background: #f8f9fa;
+    padding: 0 6% 50px;
+}
+
+.certificate-container {
+    position: relative;
+    z-index: 2;
+    margin-top: -58px;
+    width: 100%;
+}
+
+.certificate-container .row {
+    justify-content: center;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px; 
+    height: 100%;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 40px 20px; 
+    text-align: center;
+    border: 2px solid transparent;
+    box-shadow: 0 3px 12px rgba(0, 57, 115, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                border-color 0.25s ease;
+                
+}
+
+.certificate-card:hover {
+    transform: translateY(-6px);
+    border-color: #087cc5;
+    box-shadow: 0 10px 25px rgba(0, 75, 145, 0.12);
+}
+
+.certificate-card .icon {
+    font-size: 50px;
+    margin-bottom: 18px;
+    line-height: 1;
+}
+
+.certificate-card h5 {
+    color: #0066b3;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.certificate-card:nth-child(1) .icon {
+    color: #0084ed;
+}
+
+.certificate-card:nth-child(2) .icon {
+    color: #a4a4a4;
+}
+
+.certificate-card:nth-child(3) .icon {
+    color: #e63946;
+}
+
+.certificate-card:nth-child(4) .icon {
+    color: #ffbd00;
+}
+
+.certificate-card:nth-child(5) .icon {
+    color: #999999;
+}
+
+  
+    section {
+      padding: 100px 20px;
+    }
+
+    #howitworks {
+      background: #f8f9fa;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+    }
+
+
+    .step {
+      padding: 20px;
+    }
+
+    .step .icon {
+      font-size: 50px;
+      color: #0d6efd;
+      margin-bottom: 15px;
+    }
+
+    .step h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: #6c757d;
+      font-size: 15px;
+    }
+
+    
+    #about {
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .about-section {
+      background: #f8f9fa;
+      padding: 100px 20px;
+    }
+
+    .section-title {
+      font-weight: 500;
+      font-size: 2.5rem;
+      color: #0d6efd;
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      max-width: 750px;
+      margin: 0 auto 50px;
+      color: #6c757d;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .about-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .about-card .icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .about-card h5 {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .about-card p {
+      color: #6c757d;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+   
+    .contact-section {
+      background: #f3f8fd;
+      text-align: center;
+      padding: 72px 20px;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 12px;
+      color: #075da8;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .contact-section p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #637386;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .contact-buttons {
+      display: flex;
+      max-width: 620px;
+      margin: 0 auto;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-buttons a {
+      display: flex;
+      flex: 1 1 250px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 14px 18px;
+      border: 1px solid #dce8f4;
+      border-radius: 12px;
+      background: #f9fbfe;
+      color: #075da8;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-buttons a:hover,
+    .contact-buttons a:focus-visible {
+      border-color: #9dc5e9;
+      background: #edf6ff;
+      color: #075da8;
+      transform: translateY(-2px);
+    }
+
+    .contact-buttons a:focus-visible {
+      outline: 3px solid rgba(13, 110, 253, 0.25);
+      outline-offset: 3px;
+    }
+
+    .contact-buttons i {
+      display: grid;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 10px;
+      background: #e7f2fc;
+      color: #1769aa;
+      font-size: 18px;
+    }
+
+    .note {
+      margin: 22px auto 0 !important;
+      color: #758396 !important;
+      font-size: 13px !important;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #07549b;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 576px) {
+      .contact-section {
+        padding: 50px 16px;
+      }
+
+      .contact-section h2 {
+        font-size: 1.7rem;
+      }
+
+      .contact-buttons a {
+        flex-basis: 100%;
+      }
+    }
+
+   
+    @media (max-width: 1050px) {
+      nav {
+        padding: 15px 3%;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .keme {
+        gap: 15px;
+      }
+
+      .keme a {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: relative;
+        flex-direction: column;
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .logo {
+        white-space: normal;
+        text-align: center;
+      }
+
+      .keme {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+      }
+
+      .hero-section {
+        margin-top: 0;
+        padding: 55px 7% 90px;
+      }
+
+      .hero-section p {
+        font-size: 15px;
+      }
+
+      .certificate-section {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .certificate-card {
+        min-height: 155px;
+      }
+
+      .certificate-card .icon {
+        font-size: 38px;
+      }
+
+      .certificate-card h5 {
+        font-size: 17px;
+      }
+
+      #howitworks {
+        padding: 90px 20px;
+      }
+
+      .about-section {
+        padding: 75px 20px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+ 
+  <nav>
+    <div class="logo">Request Document &amp; Scheduling System</div>
+
+    <div class="keme">
+      <a href="#howitworks">How it works</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+
+    <div class="user-menu">
+      <a href="loginasstud.html" class="user-icon">Log In</a>
+    </div>
+  </nav>
+
+ 
+  <header class="hero-section">
+    <div class="container-fluid hero-content p-0">
+      <h1>Request Your Academic Documents</h1>
+      <p>
+        Need a Certificate of Enrollment, Transcript of Records, Certificate
+        of Grades, Good Moral Certificate, or other school documents?
+        Submit your request online, schedule your pickup, and track your
+        request status conveniently through our system.
+      </p>
+    </div>
+  </header>
+
+ 
+  <section class="certificate-section">
+    <div class="container-fluid certificate-container p-0">
+      <div class="row g-3">
+
+        <div class="col-6 col-md-4 col-lg">
+          <div class="certificate-card">
+            <div class="icon">
+              <i class="bi bi-file-earmark-person"></i>
+            </div>
+            <h5>Certificate of Enrollment</h5>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg">
+          <div class="certificate-card">
+            <div class="icon">
+              <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <h5>Transcript of Records</h5>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg">
+          <div class="certificate-card">
+            <div class="icon">
+              <i class="bi bi-file-earmark-check"></i>
+            </div>
+            <h5>Certificate of Grades</h5>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-6 col-lg">
+          <div class="certificate-card">
+            <div class="icon">
+              <i class="bi bi-patch-check"></i>
+            </div>
+            <h5>Good Moral Certificate</h5>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg">
+          <div class="certificate-card">
+            <div class="icon">
+              <i class="bi bi-file-earmark-medical"></i>
+            </div>
+            <h5>Other School Documents</h5>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="howitworks">
+    <div class="container">
+        <h2 class="section-title mb-5">How It Works</h2>
+
+      <div class="row justify-content-center">
+
+        <div class="col-md-3 step">
+          <div class="icon">
+            <i class="bi bi-person-plus"></i>
+          </div>
+          <h5>Step 1: Create an Account</h5>
+          <p>Students create an account to access the online document request system.</p>
+        </div>
+
+        <div class="col-md-3 step">
+          <div class="icon">
+            <i class="bi bi-pencil-square"></i>
+          </div>
+          <h5>Step 2: Fill Request Form</h5>
+          <p>Students fill out the online request form for their required documents.</p>
+        </div>
+
+        <div class="col-md-3 step">
+          <div class="icon">
+            <i class="bi bi-calendar-check"></i>
+          </div>
+          <h5>Step 3: Schedule &amp; Approval</h5>
+          <p>Registrar reviews the request.</p>
+        </div>
+
+        <div class="col-md-3 step">
+          <div class="icon">
+            <i class="bi bi-file-earmark-check"></i>
+          </div>
+          <h5>Step 4: Claim Documents</h5>
+          <p>Students claim their requested documents on the scheduled date.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ 
+<section id="about" class="about-section">
+  <div class="container text-center">
+    <h2 class="section-title">About Us</h2>
+
+      <p class="section-subtitle">
+        Our Document Request and Scheduling System is designed to make the process of requesting
+        certificates and other school documents faster, easier, and more convenient for students.
+        With just a few clicks, you can submit requests, schedule pickups, and track document status online.
+      </p>
+
+      <div class="row g-4">
+
+        <!-- Mission -->
+        <div class="col-md-4">
+          <div class="about-card">
+            <div class="icon text-primary">
+              <i class="bi bi-bullseye"></i>
+            </div>
+            <h5>Our Mission</h5>
+            <p>
+              To provide a smooth, hassle-free, and paperless way of requesting documents that
+              saves students’ time and effort.
+            </p>
+          </div>
+        </div>
+
+       
+        <div class="col-md-4">
+          <div class="about-card">
+            <div class="icon text-success">
+              <i class="bi bi-lightbulb"></i>
+            </div>
+            <h5>Our Vision</h5>
+            <p>
+              To become a reliable and modern solution for all school-related requests by
+              promoting efficiency and accessibility for everyone.
+            </p>
+          </div>
+        </div>
+
+       
+        <div class="col-md-4">
+          <div class="about-card">
+            <div class="icon text-warning">
+              <i class="bi bi-people"></i>
+            </div>
+            <h5>Our Values</h5>
+            <p>
+              We believe in service, transparency, and innovation — ensuring that every
+              student request is handled with care and accuracy.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+
+    <p>
+      We are here to assist you every step of the way. For questions, follow-ups, and other concerns,
+      you may reach us through the following channels:
+    </p>
+
+    <div class="contact-buttons">
+      <a href="mailto:SRC@gmail.com">
+        <i class="bi bi-envelope" aria-hidden="true"></i>
+        <span>Email us at SRC@gmail.com</span>
+      </a>
+      <a href="tel:00000000000">
+        <i class="bi bi-telephone" aria-hidden="true"></i>
+        <span>Call us at 0935-890-7652</span>
+      </a>
+    </div>
+
+    <p class="note">
+      <i class="bi bi-clock" aria-hidden="true"></i>
+      Available Monday to Saturday, 8am to 5pm, except holidays.
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Request Document &amp; Scheduling System. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

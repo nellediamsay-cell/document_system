@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Request Document & Scheduling System</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #212529;
+      background: #ffffff;
+    }
+
+    /* NAVIGATION BAR - ORIGINAL STYLE */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 6%;
+      background-color: #ffffff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 80px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: #075da8;
+      white-space: nowrap;
+    }
+
+    .keme {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      margin: 0 auto;
+      font-size: 1.5rem;
+    }
+
+    .keme a {
+      text-decoration: none;
+      color: #0066b3;
+      font-weight: bold;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s ease;
+    }
+
+    .keme a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      background-color: #ffc107;
+      transition: width 0.3s ease;
+    }
+
+    .keme a:hover::after,
+    .keme a.active::after {
+      width: 100%;
+    }
+
+    .keme a:hover,
+    .keme a.active {
+      color: #003f75;
+    }
+
+    .user-menu a {
+      text-decoration: none;
+    }
+
+    .user-icon {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 7.5px 24px;
+      background: #ffc107;
+      color: #075da8;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .user-icon:hover {
+      background: #075da8;
+      color: #ffffff;
+    }
+
+    /* FAQ HERO SECTION */
+    .faq-hero {
+      margin-top: 80px;
+      padding: 75px 20px 85px;
+      text-align: center;
+      color: #ffffff;
+      background:
+        radial-gradient(
+          ellipse at 90% 10%,
+          rgba(54, 174, 255, 0.35),
+          transparent 40%
+        ),
+        linear-gradient(120deg, #07549b, #087cc5);
+    }
+
+    .faq-hero h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .faq-hero p {
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* FAQ SECTION */
+    .faq-section {
+      padding: 65px 20px 80px;
+      background: #ffffff;
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-title {
+      text-align: center;
+      color: #075da8;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .faq-subtitle {
+      text-align: center;
+      color: #6c757d;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .faq-item {
+      margin-bottom: 15px;
+      border: 1px solid #e0e8f0;
+      border-radius: 10px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 57, 115, 0.04);
+    }
+
+    .faq-item summary {
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 55px 20px 22px;
+      color: #075da8;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 25px;
+      font-weight: 400;
+      color: #087cc5;
+    }
+
+    .faq-item[open] summary {
+      background: #f2f8ff;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-answer {
+      padding: 0 22px 22px;
+      color: #5f6b78;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .faq-answer p {
+      margin: 0;
+    }
+
+    /* CONTACT / HELP SECTION */
+    .help-section {
+      padding: 55px 20px;
+      text-align: center;
+      background: #f3f8fd;
+    }
+
+    .help-section h2 {
+      color: #075da8;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .help-section p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #6c757d;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .help-button {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 6px;
+      background: #075da8;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .help-button:hover {
+      background: #003f75;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #07549b;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    /* RESPONSIVE DESIGN - ORIGINAL NAVBAR BREAKPOINTS */
+    @media (max-width: 1050px) {
+      nav {
+        padding: 15px 3%;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .keme {
+        gap: 15px;
+      }
+
+      .keme a {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: relative;
+        flex-direction: column;
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .logo {
+        white-space: normal;
+        text-align: center;
+      }
+
+      .keme {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+      }
+
+      .faq-hero {
+        margin-top: 0;
+        padding: 55px 20px;
+      }
+
+      .faq-hero p {
+        font-size: 16px;
+      }
+
+      .faq-section {
+        padding: 45px 16px 60px;
+      }
+
+      .faq-title {
+        font-size: 27px;
+      }
+
+      .faq-item summary {
+        font-size: 15px;
+        padding: 18px 45px 18px 16px;
+      }
+
+      .faq-answer {
+        padding: 0 16px 18px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav>
+    <div class="logo">Request Document &amp; Scheduling System</div>
+
+    <div class="keme">
+      <a href="home2.html#howitworks">How it works</a>
+      <a href="home2.html#about">About Us</a>
+      <a href="home2.html#contact">Contact Us</a>
+      <a href="faq.html" class="active">FAQ</a>
+    </div>
+
+    <div class="user-menu">
+      <a href="loginasstud.html" class="user-icon">Log In</a>
+    </div>
+  </nav>
+
+  <!-- FAQ HERO -->
+  <header class="faq-hero">
+    <div class="container">
+      <h1>Frequently Asked Questions</h1>
+      <p>
+        Find answers to common questions about requesting academic documents,
+        scheduling appointments, tracking request status, and claiming your
+        documents through our system.
+      </p>
+    </div>
+  </header>
+
+  <!-- FAQ CONTENT -->
+  <main class="faq-section">
+    <div class="faq-container">
+
+      <h2 class="faq-title">How Can We Help You?</h2>
+
+      <p class="faq-subtitle">
+        Here are some helpful answers to guide you through the document
+        request and scheduling process.
+      </p>
+
+      <details class="faq-item">
+        <summary>What is the Document Request and Scheduling System?</summary>
+        <div class="faq-answer">
+          <p>
+            It is a web-based system that allows students, alumni, and
+            authorized school staff to submit academic document requests,
+            schedule pickup appointments, and monitor the status of their
+            requests online.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Who can use the system?</summary>
+        <div class="faq-answer">
+          <p>
+            Registered students, alumni, and authorized school staff who are
+            permitted to use the system can access its available services.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What academic documents can I request?</summary>
+        <div class="faq-answer">
+          <p>
+            Depending on the documents offered by the school, you may request
+            a Certificate of Enrollment, Transcript of Records, Certificate
+            of Grades, Good Moral Certificate, and other available academic
+            documents.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I request an academic document?</summary>
+        <div class="faq-answer">
+          <p>
+            Log in to your account, complete the document request form,
+            select the document you need, provide the required information,
+            and submit your request for review by the Registrar.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I schedule a pickup appointment?</summary>
+        <div class="faq-answer">
+          <p>
+            Select an available pickup date and time when submitting your
+            request. Your appointment will depend on the school's scheduling
+            process and confirmation.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can I check my request status?</summary>
+        <div class="faq-answer">
+          <p>
+            Log in to your account and visit the request status section to
+            check the latest status of your submitted request.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What do the request statuses mean?</summary>
+        <div class="faq-answer">
+          <p>
+            <strong>Pending:</strong> Your request is waiting for review.
+            <br>
+            <strong>Approved:</strong> Your request has been approved.
+            Follow the confirmed pickup schedule and any instructions from
+            the school.
+            <br>
+            <strong>Voided:</strong> Your request has been voided. Contact
+            the Registrar if you need clarification or wish to submit another
+            request.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Will my documents be delivered to my home?</summary>
+        <div class="faq-answer">
+          <p>
+            No. The system is for online requesting, appointment scheduling,
+            and request tracking. You must personally claim your approved
+            academic documents at the designated school office on the
+            confirmed pickup date.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How will I know if my request is approved?</summary>
+        <div class="faq-answer">
+          <p>
+            Check the status of your request through your account. If the
+            system provides notifications, you may also receive an update
+            when your request status changes.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What should I do if I enter incorrect information?</summary>
+        <div class="faq-answer">
+          <p>
+            Contact the Registrar for assistance before your scheduled
+            pickup. Provide your request details so the staff can help
+            determine the appropriate next step.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What if I forget my password?</summary>
+        <div class="faq-answer">
+          <p>
+            Use the Forgot Password option on the login page, if available,
+            and follow the instructions to recover access to your account.
+          </p>
+        </div>
+      </details>
+
+    </div>
+  </main>
+
+  <!-- HELP SECTION -->
+  <section class="help-section" id="contact">
+    <div class="container">
+      <h2>Still Have Questions?</h2>
+      <p>
+        For additional assistance about your academic document request or
+        pickup appointment, contact the Registrar or visit the school's
+        designated office.
+      </p>
+
+      <a href="home2.html#contact" class="help-button">
+        <i class="bi bi-envelope me-2"></i>Contact Us
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Request Document &amp; Scheduling System. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
